@@ -3,7 +3,7 @@ function CommonLoading() {
         <>
             <div className="flex items-center justify-center py-16">
                 <div className="flex flex-col items-center gap-3">
-                    <div className="w-16 h-16 border-4 border-white border-t-netral-500 rounded-full animate-spin" />
+                    <div className="w-16 h-16 border-4 border-neutral border-t-neutral-500 rounded-full animate-spin" />
                     <p className="text-sm text-neutral-400">Loading...</p>
                 </div>
             </div>

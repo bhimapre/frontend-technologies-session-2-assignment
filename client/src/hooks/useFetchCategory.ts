@@ -4,23 +4,27 @@ import { toast } from "react-toastify";
 
 function useFetChcategory() {
 
-    const [categories, setCategories] = useState([]);
+    const [categories, setCategories] = useState<string[]>([]);
+    const [loading, setLoading] = useState(false);
 
     useEffect(() => {
-        const fetchCategories = () => {
+        const fetchCategories = async () => {
             try {
-                const res: any = axios.get(`https://dummyjson.com/products/category-list`);
-                setCategories(res.data || []);
-                console.log(categories);
+                setLoading(true);
+                const res: any = await axios.get(`https://dummyjson.com/products/category-list`);
+                setCategories(res.data);
             }
             catch (err) {
                 toast.error("Something went wrong");
+            }
+            finally{
+                setLoading(false);
             }
         }
         fetchCategories()
     }, [])
 
-    return ({ categories })
+    return ({ categories, loading })
 }
 
 export default useFetChcategory;

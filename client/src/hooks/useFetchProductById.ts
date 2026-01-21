@@ -15,10 +15,10 @@ function useFetchProductById({ id }: { id: Number }) {
     const [loading, setLoading] = useState(false);
 
     useEffect(() => {
-        const fetchData = () => {
+        const fetchData = async () => {
             try {
                 setLoading(true);
-                const res: any = axios.get<Product>(`https://dummyjson.com/products/${id}`);
+                const res: any = await axios.get<Product>(`https://dummyjson.com/products/${id}`);
                 setProduct(res.data || []);
             }
             catch (err) {

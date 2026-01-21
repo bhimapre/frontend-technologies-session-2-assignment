@@ -14,11 +14,15 @@ function useFetchCategoryByName({ name }: { name: string }) {
     const [loading, setLoading] = useState(false);
 
     useEffect(() => {
-        const fetchData = () => {
+        if(!name){
+            setCategory([]);
+            return
+        }
+        const fetchData = async () => {
             try {
                 setLoading(true);
-                const res: any = axios.get<Product>(`https://dummyjson.com/products/category/${name}`);
-                setCategory(res.data || []);
+                const res: any = await axios.get(`https://dummyjson.com/products/category/${name}`);
+                setCategory(res.data.products || []);
             }
             catch (err) {
                 toast.error("Something went wrong");
