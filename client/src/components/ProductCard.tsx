@@ -16,7 +16,7 @@ function ProductCard() {
     const categoryData = useContext(CategoryContext);
         if(!categoryData) return null;
         
-        const{ selectedCategory, setSelectedCategory} = categoryData;
+        const{ selectedCategory} = categoryData;
 
         const { category: categoryProducts } = useFetchCategoryByName({name: selectedCategory});
 
